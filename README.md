@@ -43,6 +43,15 @@ Slow momentum tuned for MPPM(gamma = 10): 12-bar vs 48-bar moving average on 1-m
 closes, 0.8% trigger, two-cycle confirmation before acting, 10% max position per
 symbol, spot long-or-flat only (no leverage, so no liquidation). See `node/bot.mjs`.
 
+Tuning notes from the build session: the fast average spans 12 one-minute
+closes and the slow one 48, so a crossover needs a sustained drift rather
+than a single spike to fire. A signal only becomes an order after it
+survives two consecutive polling cycles unchanged, which filters out
+one-tick whipsaws. The trigger is a 0.8% move away from the slow average,
+and no single symbol ever takes more than 10% of the account, so one bad
+coin cannot sink the week. Positions are long-or-flat only; the bot never
+shorts and never uses leverage, so there is no liquidation path at all.
+
 ## Scoring summary
 
 - **Primary metric**: Annualized `MPPM(gamma = 10)` over daily splits (`365` periods/year). High daily volatility
